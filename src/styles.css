@@ -1,0 +1,99 @@
+/* ---------- Theme variables ---------- */
+:root {
+  /* Light */
+  --bg: #f5f7fb;
+  --bg-accent1: #e8f3ff;
+  --bg-accent2: #fff1f1;
+
+  --card: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text: #111827;
+  --muted: #64748b;
+
+  --hero-from: #111827;
+  --hero-to: #1f2937;
+
+  --chip-dark: #111827;
+  --chip-slate: #334155;
+  --chip-muted: #e5e7eb;
+
+  --shadow: 0 10px 30px rgba(15, 23, 42, .10);
+  --stat-shadow: 0 10px 24px rgba(0,0,0,.12);
+  --divider: rgba(148,163,184,.45);
+}
+
+html[data-theme="dark"] {
+  /* Dark */
+  --bg: #0b1220;
+  --bg-accent1: #0f172a;
+  --bg-accent2: #1e293b;
+
+  --card: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+
+  --hero-from: #0b1220;
+  --hero-to: #111827;
+
+  --chip-dark: #0b1220;
+  --chip-slate: #334155;
+  --chip-muted: #334155;
+
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --stat-shadow: 0 10px 24px rgba(0,0,0,.45);
+  --divider: rgba(71,85,105,.6);
+}
+
+/* ---------- Background + layout ---------- */
+.app-bg {
+  min-height: 100svh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, var(--bg-accent1) 10%, transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, var(--bg-accent2) 20%, transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg));
+  color: var(--text);
+}
+
+/* Header */
+.hero {
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+}
+.hero .sub { opacity: .75; }
+
+/* Glass card */
+.glass {
+  background: var(--card);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  border-radius: 1.2rem;
+}
+
+/* Stat cards */
+.stat { border: 0; border-radius: 1rem; transition: transform .15s, box-shadow .15s; }
+.stat:hover { transform: translateY(-2px); box-shadow: var(--stat-shadow); }
+.stat .title { letter-spacing:.04em; color: var(--muted); }
+.stat .value { font-size: clamp(1.6rem, 3.8vw, 2.25rem); font-weight: 800; }
+
+/* Chips */
+.badge-chip { padding:.55rem .9rem; border-radius:999px; font-weight:600; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+.badge-chip.dark  { background: var(--chip-dark);  color:#fff; }
+.badge-chip.slate { background: var(--chip-slate); color:#fff; }
+.badge-chip.muted { background: var(--chip-muted); color:#e5e7eb; }
+
+/* Inputs */
+.form-label { color: var(--muted); }
+.form-control-lg { border-radius:.9rem; color: var(--text); background: rgba(255,255,255,.85); }
+html[data-theme="dark"] .form-control-lg { background: rgba(30,41,59,.6); border-color: rgba(255,255,255,.08); color: var(--text); }
+
+/* Titles & misc */
+.section-title { color: var(--muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:.78rem; }
+.hr-soft { border-top: 1px dashed var(--divider); }
+.app-footer { color: var(--muted); }
+
+/* Toggle button */
+.theme-toggle { border-radius: .8rem; }
